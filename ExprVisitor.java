@@ -48,18 +48,6 @@ class Sum extends Expr {
 	    return v.visitSum(left.accept(v), right.accept(v));
     }
 }
-class Sum extends Expr {
-    protected Expr left, right;
-
-    public Sum(Expr left, Expr right) {
-        this.left = left;
-        this.right = right;
-    }
-
-    public <T> T accept(Visitor<T> v) {
-	    return v.visitSum(left.accept(v), right.accept(v));
-    }
-}
 class Subtract extends Expr {
     protected Expr left, right;
 
@@ -148,8 +136,7 @@ class Compile extends Visitor<String> {
 	return left + " " + right + " MULT";
     }
 }
-Public class ExprVisitor {
-
+public class ExprVisitor {
     static void check(String label, String actual, String expected) {
         if (actual.equals(expected)) {
             System.out.println("PASS: " + label);
