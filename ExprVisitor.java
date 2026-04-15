@@ -9,15 +9,15 @@ Answers to questions:
 
 3. The first method call would be within our Sum class where we call Sum.accept(printer). This would then go to call Number(3).accept(printer), printer.visitNumber(3), Number(2).accept(printer), printer.visitNumber(2), and finally printer.visitSum("3","2").
 
-4.
+4. [In code below]
 
-5. [In code below]
+5. We would need to add 1 new class which extends Expr and also change the subclasses for visitor to m+1.
 
-6.
+6.We would need to add 1 new class 
 
-7.
+7.Standard design is reccomended when you want to add more classes/ expressions types.
 
-8.
+8. I would reccomend to the designer to use the visitor design pattern when adding expressions for classes.
 
 **/
 
@@ -158,22 +158,22 @@ public class ExprVisitor {
         // // Eval visitor
         Eval ev = new Eval();
         check("eval number",       "" + new Number(5).accept(ev), "5");
-        // check("eval sum",          "" + new Sum(new Number(3), new Number(2)).accept(ev), "5");
-        // check("eval subtract",     "" + new Subtract(new Number(10), new Number(3)).accept(ev), "7");
-        // check("eval times",        "" + new Times(new Number(4), new Number(5)).accept(ev), "20");
-        // check("eval nested",       "" + new Times(new Number(3), new Subtract(new Number(1), new Number(2))).accept(ev), "-3");
+        check("eval sum",          "" + new Sum(new Number(3), new Number(2)).accept(ev), "5");
+        check("eval subtract",     "" + new Subtract(new Number(10), new Number(3)).accept(ev), "7");
+        check("eval times",        "" + new Times(new Number(4), new Number(5)).accept(ev), "20");
+        check("eval nested",       "" + new Times(new Number(3), new Subtract(new Number(1), new Number(2))).accept(ev), "-3");
 
         // // ToString with new expression types
-        // check("toString subtract", new Subtract(new Number(10), new Number(3)).accept(printer), "(10 - 3)");
-        // check("toString times",    new Times(new Number(4), new Number(5)).accept(printer), "(4 * 5)");
-        // check("toString nested",   new Times(new Number(3), new Subtract(new Number(1), new Number(2))).accept(printer), "(3 * (1 - 2))");
+        check("toString subtract", new Subtract(new Number(10), new Number(3)).accept(printer), "(10 - 3)");
+        check("toString times",    new Times(new Number(4), new Number(5)).accept(printer), "(4 * 5)");
+        check("toString nested",   new Times(new Number(3), new Subtract(new Number(1), new Number(2))).accept(printer), "(3 * (1 - 2))");
 
         // // Compile visitor
-        // Compile c = new Compile();
-        // check("compile number",    new Number(5).accept(c), "PUSH(5)");
-        // check("compile sum",       new Sum(new Number(3), new Number(2)).accept(c), "PUSH(3) PUSH(2) ADD");
-        // check("compile subtract",  new Subtract(new Number(10), new Number(3)).accept(c), "PUSH(10) PUSH(3) SUB");
-        // check("compile nested",    new Times(new Number(3), new Subtract(new Number(1), new Number(2))).accept(c), "PUSH(3) PUSH(1) PUSH(2) SUB MULT");
+        Compile c = new Compile();
+        check("compile number",    new Number(5).accept(c), "PUSH(5)");
+        check("compile sum",       new Sum(new Number(3), new Number(2)).accept(c), "PUSH(3) PUSH(2) ADD");
+        check("compile subtract",  new Subtract(new Number(10), new Number(3)).accept(c), "PUSH(10) PUSH(3) SUB");
+        check("compile nested",    new Times(new Number(3), new Subtract(new Number(1), new Number(2))).accept(c), "PUSH(3) PUSH(1) PUSH(2) SUB MULT");
     }
 
 }
