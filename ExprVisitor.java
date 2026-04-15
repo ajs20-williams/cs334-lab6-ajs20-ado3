@@ -3,11 +3,11 @@
 
 Answers to questions:
 
-1. 
+1. We only need to add 1 class
 
-2.
+2. n classes would need to be changed 
 
-3.
+3. The first method call would be within our Sum class where we call Sum.accept(printer). This would then go to call Number(3).accept(printer), printer.visitNumber(3), Number(2).accept(printer), printer.visitNumber(2), and finally printer.visitSum("3","2").
 
 4.
 
@@ -48,13 +48,54 @@ class Sum extends Expr {
 	    return v.visitSum(left.accept(v), right.accept(v));
     }
 }
+class Sum extends Expr {
+    protected Expr left, right;
+
+    public Sum(Expr left, Expr right) {
+        this.left = left;
+        this.right = right;
+    }
+
+    public <T> T accept(Visitor<T> v) {
+	    return v.visitSum(left.accept(v), right.accept(v));
+    }
+}
+class Subtract extends Expr {
+    protected Expr left, right;
+
+    public Subtract(Expr left, Expr right) {
+        this.left = left;
+        this.right = right;
+    }
+
+    public <T> T accept(Visitor<T> v) {
+	    return v.visitSubtract(left.accept(v), right.accept(v));
+    }
+}
+class Times extends Expr {
+    protected Expr left, right;
+
+    public Times(Expr left, Expr right) {
+        this.left = left;
+        this.right = right;
+    }
+
+    public <T> T accept(Visitor<T> v) {
+	    return v.visitTimes(left.accept(v), right.accept(v));
+    }
+}
 
 
 /** Abstract class for all visitors */
 abstract class Visitor<T> {
     abstract T visitNumber(int n);
     abstract T visitSum(T left, T right);
+    abstract T visitSubtract(T left, T right); 
+    abstract T visitTimes(T left, T right);
 }
+
+
+
 
 /** Example visitor to convert an Expr to a String */
 class ToString extends Visitor<String> {
@@ -65,10 +106,49 @@ class ToString extends Visitor<String> {
     public String visitSum(String left, String right) {
 	    return "(" + left + " + " + right + ")";
     }
+
+    public String visitSubtract(String left, String right) {
+	    return "(" + left + " - " + right + ")";
+    }
+
+    public String visitTimes(String left, String right) {
+	    return "(" + left + " * " + right + ")";
+    }
 }
 
+class Eval extends Visitor<Integer>{
+    public Integer visitNumber(int n){
+	return n;
+    }
+    
+    public Integer visitSum(Integer left, Integer right){
+	return left + right;
+    }
 
-public class ExprVisitor {
+    public Integer visitSubtract(Integer left, Integer right){
+	return left - right;
+    }
+
+     public Integer visitTimes(Integer left, Integer right){
+	return left * right;
+    }
+}
+
+class Compile extends Visitor<String> {
+    public String visitNumber(int n) {
+	return "PUSH(" + n + ")";
+    }
+    public String visitSum(String left, String right) {
+	return left + " " + right + " ADD";
+    }
+    public String visitSubtract(String left, String right) {
+	return left + " " + right + " SUB";
+    }
+    public String visitTimes(String left, String right) {
+	return left + " " + right + " MULT";
+    }
+}
+Public class ExprVisitor {
 
     static void check(String label, String actual, String expected) {
         if (actual.equals(expected)) {
@@ -89,8 +169,8 @@ public class ExprVisitor {
         // --- Uncomment these tests as you implement each part ---
 
         // // Eval visitor
-        // Eval ev = new Eval();
-        // check("eval number",       "" + new Number(5).accept(ev), "5");
+        Eval ev = new Eval();
+        check("eval number",       "" + new Number(5).accept(ev), "5");
         // check("eval sum",          "" + new Sum(new Number(3), new Number(2)).accept(ev), "5");
         // check("eval subtract",     "" + new Subtract(new Number(10), new Number(3)).accept(ev), "7");
         // check("eval times",        "" + new Times(new Number(4), new Number(5)).accept(ev), "20");
